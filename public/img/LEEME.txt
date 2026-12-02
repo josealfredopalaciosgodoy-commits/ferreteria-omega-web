@@ -1,0 +1,2 @@
+Guarda aqui las fotos de los productos (JPG o PNG).
+En productos.json escribe: "imagen": "img/nombre-de-la-foto.jpg"

@@ -1,0 +1,2 @@
+Guarda aqui los catalogos en PDF.
+Luego agregalos en data/tienda.json, en "catalogosPdf".
