@@ -1,0 +1,42 @@
+{
+  "nombre": "Ferretería Omega",
+  "eslogan": "Todo para tu obra, tu casa y tu campo",
+  "ciudad": "Angol, La Araucanía",
+  "direccion": "ESCRIBE AQUÍ TU DIRECCIÓN, Angol",
+  "telefono": "+56 9 0000 0000",
+  "whatsapp": "56900000000",
+  "email": "contacto@tuferreteria.cl",
+  "horario": "Lunes a viernes 8:30 a 19:00 · Sábado 9:00 a 14:00",
+  "mapaUrl": "https://www.google.com/maps/search/?api=1&query=Ferreteria+Omega+Angol",
+  "despacho": "Hacemos despacho dentro de Angol. Consulta valores y zonas por WhatsApp.",
+  "mediosDePago": "Efectivo, tarjetas de débito y crédito, y transferencia.",
+
+  "catalogosPdf": [],
+
+  "preguntasFrecuentes": [
+    {
+      "claves": ["horario", "hora", "abren", "cierran", "atienden", "abierto"],
+      "respuesta": "Nuestro horario es: {horario}."
+    },
+    {
+      "claves": ["direccion", "donde", "ubicados", "ubicacion", "llegar", "local"],
+      "respuesta": "Estamos en {direccion}. Puedes ver el mapa en la sección Contacto."
+    },
+    {
+      "claves": ["despacho", "envio", "envian", "delivery", "domicilio", "reparto"],
+      "respuesta": "{despacho}"
+    },
+    {
+      "claves": ["pago", "pagar", "tarjeta", "transferencia", "efectivo", "credito", "debito"],
+      "respuesta": "Aceptamos: {mediosDePago}"
+    },
+    {
+      "claves": ["telefono", "whatsapp", "contacto", "llamar", "numero", "correo", "email"],
+      "respuesta": "Puedes escribirnos al WhatsApp {telefono} o al correo {email}."
+    },
+    {
+      "claves": ["factura", "boleta", "empresa"],
+      "respuesta": "Emitimos boleta y factura. Si necesitas factura, ten a mano el RUT y la razón social de tu empresa."
+    }
+  ]
+}

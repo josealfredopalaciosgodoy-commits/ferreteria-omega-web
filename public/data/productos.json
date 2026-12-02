@@ -1,0 +1,85 @@
+{
+  "categorias": [
+    { "nombre": "Herramientas", "icono": "🔨" },
+    { "nombre": "Construcción", "icono": "🧱" },
+    { "nombre": "Pinturas", "icono": "🎨" },
+    { "nombre": "Electricidad", "icono": "💡" },
+    { "nombre": "Gasfitería", "icono": "🚿" },
+    { "nombre": "Jardín y campo", "icono": "🌱" }
+  ],
+
+  "productos": [
+    {
+      "nombre": "Taladro percutor 13 mm 650W",
+      "categoria": "Herramientas",
+      "marca": "Marca ejemplo",
+      "precio": 39990,
+      "unidad": "unidad",
+      "descripcion": "Ideal para perforar concreto, madera y metal. Incluye maletín.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Martillo carpintero 16 oz",
+      "categoria": "Herramientas",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "unidad",
+      "descripcion": "Mango de fibra de vidrio antideslizante.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Cemento 25 kg",
+      "categoria": "Construcción",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "saco",
+      "descripcion": "Cemento de uso general para radieres, pegado y estucos.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Plancha OSB 9,5 mm",
+      "categoria": "Construcción",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "plancha",
+      "descripcion": "1,22 x 2,44 m. Para tabiques, techumbres y revestimientos.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Látex interior blanco 1 galón",
+      "categoria": "Pinturas",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "galón",
+      "descripcion": "Terminación mate, lavable. Rinde aprox. 35 m² por mano.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Ampolleta LED 9W luz fría",
+      "categoria": "Electricidad",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "unidad",
+      "descripcion": "Equivale a 60W tradicional. Rosca E27.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Llave de paso 1/2\"",
+      "categoria": "Gasfitería",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "unidad",
+      "descripcion": "Bronce, para cañería de cobre o PPR con terminal.",
+      "imagen": ""
+    },
+    {
+      "nombre": "Manguera de jardín 15 m",
+      "categoria": "Jardín y campo",
+      "marca": "Marca ejemplo",
+      "precio": null,
+      "unidad": "rollo",
+      "descripcion": "Reforzada, 1/2\". Incluye pitón.",
+      "imagen": ""
+    }
+  ]
+}

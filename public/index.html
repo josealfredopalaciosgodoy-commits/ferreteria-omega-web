@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería Omega · Angol</title>
+  <meta name="description" content="Ferretería Omega en Angol: herramientas, materiales de construcción, pinturas, electricidad, gasfitería y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a href="#inicio" class="logo">
+        <span class="logo__simbolo">Ω</span>
+        <span class="logo__texto" data-tienda="nombre">Ferretería Omega</span>
+      </a>
+      <nav class="menu">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogos-pdf" id="link-pdf">Catálogos PDF</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="boton boton--whatsapp" id="btn-whatsapp-header" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada" id="inicio">
+    <div class="contenedor">
+      <p class="portada__ciudad" data-tienda="ciudad">Angol, La Araucanía</p>
+      <h1 class="portada__titulo" data-tienda="eslogan">Todo para tu obra, tu casa y tu campo</h1>
+      <p class="portada__texto">Revisa nuestro catálogo, consulta precios por WhatsApp o pregúntale a nuestro asistente virtual.</p>
+      <div class="portada__acciones">
+        <a href="#catalogo" class="boton boton--principal">Ver catálogo</a>
+        <button class="boton boton--secundario" id="btn-abrir-chat-portada">Hacer una pregunta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATÁLOGO ===== -->
+  <section class="seccion" id="catalogo">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Catálogo de productos</h2>
+      <div class="buscador">
+        <input type="search" id="buscador" placeholder="Busca un producto: cemento, taladro, pintura..." autocomplete="off">
+      </div>
+      <div class="categorias" id="categorias"></div>
+      <p class="resultado-info" id="resultado-info"></p>
+      <div class="grilla" id="grilla"></div>
+      <div class="ver-mas"><button class="boton boton--principal" id="btn-ver-mas" hidden>Ver más productos</button></div>
+    </div>
+  </section>
+
+  <!-- ===== CATÁLOGOS PDF ===== -->
+  <section class="seccion seccion--gris" id="catalogos-pdf">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Catálogos para descargar</h2>
+      <div class="lista-pdf" id="lista-pdf"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="seccion" id="contacto">
+    <div class="contenedor contacto">
+      <div>
+        <h2 class="seccion__titulo">Visítanos</h2>
+        <ul class="contacto__lista">
+          <li><strong>Dirección:</strong> <span data-tienda="direccion"></span></li>
+          <li><strong>Horario:</strong> <span data-tienda="horario"></span></li>
+          <li><strong>Teléfono:</strong> <span data-tienda="telefono"></span></li>
+          <li><strong>Correo:</strong> <span data-tienda="email"></span></li>
+          <li><strong>Despacho:</strong> <span data-tienda="despacho"></span></li>
+          <li><strong>Medios de pago:</strong> <span data-tienda="mediosDePago"></span></li>
+        </ul>
+        <a class="boton boton--principal" id="btn-mapa" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor">
+      © <span id="anio"></span> <span data-tienda="nombre">Ferretería Omega</span> · <span data-tienda="ciudad"></span>
+    </div>
+  </footer>
+
+  <!-- ===== CHATBOT ===== -->
+  <button class="chat-burbuja" id="chat-burbuja" aria-label="Abrir asistente">💬</button>
+  <div class="chat" id="chat" hidden>
+    <div class="chat__cabecera">
+      <div>
+        <strong>Asistente Omega</strong>
+        <small>Respondo dudas sobre productos y la tienda</small>
+      </div>
+      <button class="chat__cerrar" id="chat-cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="chat__mensajes" id="chat-mensajes"></div>
+    <form class="chat__form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." maxlength="500" autocomplete="off" required>
+      <button type="submit" class="boton boton--principal">Enviar</button>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

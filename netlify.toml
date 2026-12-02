@@ -1,0 +1,4 @@
+# Configuración de Netlify (no necesitas modificar esto)
+[build]
+  publish = "public"
+  functions = "netlify/functions"
