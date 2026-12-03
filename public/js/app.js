@@ -122,9 +122,13 @@ function pintarProductos() {
 
   grilla.innerHTML = visibles.map(p => {
     const precio = formatoPrecio(p.precio);
-    const imagen = p.imagen
-      ? `<img src="${escapar(p.imagen)}" alt="${escapar(p.nombre)}" loading="lazy">`
-      : iconoDe(p.categoria);
+    // Imagen: 1) la de Relbase  2) una foto en la carpeta img con el código del producto  3) un ícono
+    const icono = iconoDe(p.categoria);
+    const fuente = p.imagen || (p.codigo ? `img/${encodeURIComponent(String(p.codigo).trim())}.jpg` : "");
+    const imagen = fuente
+      ? `<img src="${escapar(fuente)}" alt="${escapar(p.nombre)}" loading="lazy" data-icono="${icono}"
+           onerror="this.parentNode.textContent=this.dataset.icono">`
+      : icono;
     const mensaje = `Hola, quiero consultar por: ${p.nombre}${p.codigo ? " (código " + p.codigo + ")" : ""}`;
     const agotado = p.stock === 0;
     return `
