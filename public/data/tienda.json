@@ -2,40 +2,80 @@
   "nombre": "Ferretería Omega",
   "eslogan": "Todo para tu obra, tu casa y tu campo",
   "ciudad": "Angol, La Araucanía",
-  "direccion": "ESCRIBE AQUÍ TU DIRECCIÓN, Angol",
-  "telefono": "+56 9 0000 0000",
-  "whatsapp": "56900000000",
-  "email": "contacto@tuferreteria.cl",
-  "horario": "Lunes a viernes 8:30 a 19:00 · Sábado 9:00 a 14:00",
-  "mapaUrl": "https://www.google.com/maps/search/?api=1&query=Ferreteria+Omega+Angol",
-  "despacho": "Hacemos despacho dentro de Angol. Consulta valores y zonas por WhatsApp.",
-  "mediosDePago": "Efectivo, tarjetas de débito y crédito, y transferencia.",
-
+  "direccion": "Parcela 9, Los Confines Sur, Angol",
+  "telefono": "+56 9 6674 0116",
+  "whatsapp": "56966740116",
+  "email": "ferreteria.omega.angol@gmail.com",
+  "horario": "9:00 a 18:20 hrs, horario continuado",
+  "mapaUrl": "https://www.google.com/maps?q=-37.8045956,-72.6581861",
+  "despacho": "Despachamos durante el día o al día siguiente. Consulta valores por WhatsApp.",
+  "mediosDePago": "Efectivo, tarjeta de débito, tarjeta de crédito, transferencia y link de pago.",
   "catalogosPdf": [],
-
   "preguntasFrecuentes": [
     {
-      "claves": ["horario", "hora", "abren", "cierran", "atienden", "abierto"],
+      "claves": [
+        "horario",
+        "hora",
+        "abren",
+        "cierran",
+        "atienden",
+        "abierto"
+      ],
       "respuesta": "Nuestro horario es: {horario}."
     },
     {
-      "claves": ["direccion", "donde", "ubicados", "ubicacion", "llegar", "local"],
+      "claves": [
+        "direccion",
+        "donde",
+        "ubicados",
+        "ubicacion",
+        "llegar",
+        "local"
+      ],
       "respuesta": "Estamos en {direccion}. Puedes ver el mapa en la sección Contacto."
     },
     {
-      "claves": ["despacho", "envio", "envian", "delivery", "domicilio", "reparto"],
+      "claves": [
+        "despacho",
+        "envio",
+        "envian",
+        "delivery",
+        "domicilio",
+        "reparto"
+      ],
       "respuesta": "{despacho}"
     },
     {
-      "claves": ["pago", "pagar", "tarjeta", "transferencia", "efectivo", "credito", "debito"],
+      "claves": [
+        "pago",
+        "pagar",
+        "tarjeta",
+        "transferencia",
+        "efectivo",
+        "credito",
+        "debito",
+        "link"
+      ],
       "respuesta": "Aceptamos: {mediosDePago}"
     },
     {
-      "claves": ["telefono", "whatsapp", "contacto", "llamar", "numero", "correo", "email"],
+      "claves": [
+        "telefono",
+        "whatsapp",
+        "contacto",
+        "llamar",
+        "numero",
+        "correo",
+        "email"
+      ],
       "respuesta": "Puedes escribirnos al WhatsApp {telefono} o al correo {email}."
     },
     {
-      "claves": ["factura", "boleta", "empresa"],
+      "claves": [
+        "factura",
+        "boleta",
+        "empresa"
+      ],
       "respuesta": "Emitimos boleta y factura. Si necesitas factura, ten a mano el RUT y la razón social de tu empresa."
     }
   ]
