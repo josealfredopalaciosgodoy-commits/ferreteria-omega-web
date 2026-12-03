@@ -39,7 +39,7 @@ function linkWhatsapp(mensaje) {
 }
 
 function iconoDe(categoria) {
-  return estado.iconos[categoria] || "🛠️";
+  return estado.iconos[normalizar(categoria)] || "🛠️";
 }
 
 // ---------- Datos de la tienda en la página ----------
@@ -151,27 +151,61 @@ function pintarProductos() {
 }
 
 // ---------- Carga de productos ----------
-async function cargarDesdeRelbase() {
-  let pagina = 1;
-  while (true) {
-    const r = await fetch(`/api/productos?pagina=${pagina}`);
-    if (!r.ok) {
-      if (pagina === 1) return false; // Relbase no disponible → usar JSON
-      break;                          // ya tenemos algo; nos quedamos con eso
-    }
-    const datos = await r.json();
-    if (pagina === 1) {
-      estado.productos = [];
-      estado.origen = "relbase";
-    }
-    estado.productos.push(...(datos.productos || []));
-    estado.cargando = !!datos.hayMas;
-    pintarCategorias();
-    pintarProductos();
-    if (!datos.hayMas || pagina >= 500) break;
-    pagina++;
+const CONSULTAS_A_LA_VEZ = 4;
+
+async function traerPagina(pagina) {
+  for (let intento = 1; intento <= 2; intento++) {
+    try {
+      const r = await fetch(`/api/productos?pagina=${pagina}`);
+      if (r.ok) return await r.json();
+    } catch (e) { /* reintentamos */ }
+    await new Promise(ok => setTimeout(ok, 1500));
   }
+  return null; // si una página falla, seguimos con las demás
+}
+
+async function cargarDesdeRelbase() {
+  const primera = await traerPagina(1);
+  if (!primera) return false; // Relbase no disponible → usar JSON
+
+  estado.origen = "relbase";
+  const paginas = { 1: primera.productos || [] };
+  const unir = () => {
+    estado.productos = Object.keys(paginas).sort((a, b) => a - b).flatMap(k => paginas[k]);
+  };
+  unir();
+  estado.cargando = !!primera.hayMas;
+  pintarCategorias();
+  pintarProductos();
+
+  const total = Number(primera.totalPaginas) || 0;
+
+  if (total > 1) {
+    // Sabemos cuántas páginas hay: las pedimos de a varias a la vez
+    let siguiente = 2, listas = 0;
+    const trabajador = async () => {
+      while (siguiente <= total) {
+        const n = siguiente++;
+        const datos = await traerPagina(n);
+        if (datos) paginas[n] = datos.productos || [];
+        if (++listas % 10 === 0) { unir(); pintarCategorias(); pintarProductos(); }
+      }
+    };
+    await Promise.all(Array.from({ length: CONSULTAS_A_LA_VEZ }, trabajador));
+  } else if (primera.hayMas) {
+    // No sabemos el total: avanzamos de a una hasta que no haya más
+    for (let n = 2; n <= 500; n++) {
+      const datos = await traerPagina(n);
+      if (!datos) break;
+      paginas[n] = datos.productos || [];
+      if (n % 10 === 0) { unir(); pintarProductos(); }
+      if (!datos.hayMas) break;
+    }
+  }
+
+  unir();
   estado.cargando = false;
+  pintarCategorias();
   pintarProductos();
   return true;
 }
@@ -183,7 +217,7 @@ async function iniciar() {
       fetch("data/productos.json").then(r => r.json())
     ]);
     estado.tienda = tienda;
-    (catalogo.categorias || []).forEach(c => { estado.iconos[c.nombre] = c.icono; });
+    (catalogo.categorias || []).forEach(c => { estado.iconos[normalizar(c.nombre)] = c.icono; });
     pintarTienda();
 
     document.getElementById("buscador").addEventListener("input", e => {
