@@ -75,7 +75,8 @@ function numero(...vals) {
 // Imagen: Relbase la entrega como { url }, con miniaturas, o en url_image
 function urlImagen(p) {
   const img = p.image || {};
-  const candidatos = [p.url_image, img.url, img.large_thumb && img.large_thumb.url, p.image_url, p.imagen];
+  // Primero la foto original (más nítida); las miniaturas solo si no hay otra
+  const candidatos = [img.url, img.large_thumb && img.large_thumb.url, p.url_image, p.image_url, p.imagen, img.small_thumb && img.small_thumb.url];
   for (const c of candidatos) {
     if (typeof c === "string" && /^https?:\/\//.test(c)) return c;
   }
