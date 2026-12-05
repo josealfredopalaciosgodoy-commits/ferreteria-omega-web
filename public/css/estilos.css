@@ -47,7 +47,15 @@ img { max-width: 100%; display: block; }
 .menu a:hover { opacity: 1; }
 
 /* ---------- Portada ---------- */
-.portada { background: linear-gradient(135deg, var(--color-oscuro) 0%, #33373d 60%, var(--color-principal-oscuro) 140%); color: #fff; padding: 5rem 0 4.5rem; }
+/* Foto del local a la derecha; el negro de la foto se funde con el fondo */
+.portada {
+  color: #fff; padding: 6rem 0 5.5rem; min-height: 520px; display: flex; align-items: center;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(255,255,255,.05), transparent 60%),
+    url("../img/portada.jpg") no-repeat right max(2rem, calc((100% - 1150px) / 2)) center / auto 88%,
+    #000;
+}
+.portada > .contenedor { position: relative; z-index: 1; }
 .portada__ciudad { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: #fdba74; font-weight: 500; }
 .portada__titulo { font: 700 clamp(2.3rem, 6vw, 4rem)/1.02 var(--fuente); letter-spacing: -0.035em; max-width: 16ch; margin: .6rem 0 1rem; }
 .portada__texto { max-width: 48ch; opacity: .85; font-size: 1.1rem; }
@@ -115,4 +123,21 @@ img { max-width: 100%; display: block; }
   .menu { display: none; }
   .encabezado__fila { justify-content: space-between; }
   .portada { padding: 3.5rem 0 3rem; }
+}
+
+/* Pantallas medianas: foto más chica para que no choque con el título */
+@media (max-width: 1100px) and (min-width: 721px) {
+  .portada { background-size: auto, auto 65%, auto; background-position: 0 0, right 1.5rem center, 0 0; }
+  .portada__titulo { max-width: 12ch; }
+}
+
+/* Celular: la foto queda detrás del texto, oscurecida */
+@media (max-width: 720px) {
+  .portada {
+    min-height: 0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.88) 100%),
+      url("../img/portada.jpg") no-repeat center / cover,
+      #000;
+  }
 }
